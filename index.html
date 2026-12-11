@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Árbol de Recuerdos Navideños</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <!-- Fondo de nieve (se mueve al shadow root automáticamente) -->
+    <canvas id="snowCanvas"></canvas>
+
+    <!-- Botón Modo Astronomía -->
+    <button id="astroModeBtn" title="Modo Astronomía (Oscuro)">🌙</button>
+
+    <!-- Botón de música -->
+    <button id="musicBtn" title="Silenciar música">🔊</button>
+
+    <!-- Audio de fondo -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="npaz.mp3" type="audio/mpeg">
+        <source src="npaz.mp4" type="audio/mp4">
+        Tu navegador no soporta audio.
+    </audio>
+
+    <!-- Contenedor Principal -->
+    <div class="container">
+        <!-- Pantalla de Acceso -->
+        <div id="loginScreen" class="screen active">
+            <h1>🎄 Árbol de Recuerdos 🎄</h1>
+            <p>Ingresa tu nombre para comenzar</p>
+            <input type="text" id="usernameInput" placeholder="Tu nombre aquí..." autocomplete="off">
+            <button id="loginBtn">Entrar</button>
+            <p id="loginError" class="error-msg"></p>
+        </div>
+
+        <!-- Pantalla Principal (Árbol) -->
+        <div id="mainScreen" class="screen">
+            <div class="header">
+                <h2 id="welcomeMsg">¡Hola!</h2>
+                <div class="controls">
+                    <button id="restartBtn" class="action-btn">🔄 Reiniciar</button>
+                    <button id="exitBtn" class="action-btn">🚪 Salir</button>
+                </div>
+            </div>
+
+            <div class="tree-container" id="treeContainer">
+                <img src="arbolnav.jpg" alt="Árbol de Navidad" id="treeImage" draggable="false">
+                <div id="lightsLayer" class="lights-layer"></div>
+                <div id="ornamentsLayer" class="ornaments-layer"></div>
+                <canvas id="starsCanvas" class="stars-canvas"></canvas>
+            </div>
+
+            <div class="progress-bar">
+                <div id="progressFill" class="progress-fill"></div>
+                <span id="progressText" class="progress-text">0 / 11</span>
+            </div>
+
+            <div class="snow-control">
+                <label for="snowSpeed">❄️ Nieve: </label>
+                <input type="range" id="snowSpeed" min="0" max="100" value="50">
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Recuerdo -->
+    <div id="memoryModal" class="modal-overlay">
+        <div class="modal-content memory-modal-content">
+            <div class="memory-icon" id="memoryIcon">🎄</div>
+            <h3 id="memoryTitle">Recuerdo</h3>
+            <p id="memoryText"></p>
+            <button id="closeMemoryBtn" class="action-btn">Cerrar</button>
+        </div>
+    </div>
+
+    <!-- Modal del Regalo -->
+    <div id="giftModal" class="modal-overlay">
+        <div class="modal-content gift-modal-content">
+            <div class="gift-icon">🎁</div>
+            <h3>¡Feliz Navidad!</h3>
+            <p id="giftMessage"></p>
+            <button id="closeGiftBtn" class="action-btn">Cerrar</button>
+        </div>
+    </div>
+
+    <!-- Modal de Felicitación -->
+    <div id="completeModal" class="modal-overlay">
+        <div class="modal-content complete-modal-content">
+            <div class="complete-icon">✨🎄✨</div>
+            <h3>¡Lo lograste!</h3>
+            <p>Has descubierto todos los recuerdos y el mensaje especial.</p>
+            <p class="complete-sub">¡Felices fiestas! 🎁</p>
+            <button id="closeCompleteBtn" class="action-btn">Cerrar</button>
+        </div>
+    </div>
+</body>
+</html>
